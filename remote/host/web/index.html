@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RemoteOS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#101418">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="vendor/xterm.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <span id="dot" class="dot off" title="Not connected"></span>
+    <a class="btn" href="desk.html">Desktop</a>
+    <select id="sessions" aria-label="Session"></select>
+    <button id="new" type="button">New</button>
+    <button id="end" type="button" class="danger">End</button>
+    <span class="grow"></span>
+    <button id="smaller" type="button" aria-label="Smaller text">A−</button>
+    <button id="larger" type="button" aria-label="Larger text">A+</button>
+  </header>
+  <main>
+    <div id="term"></div>
+    <div id="empty" hidden>
+      <h1>No sessions on this Mac</h1>
+      <p>A session is a shell that keeps running at home. Close this page or lose signal, and it is still there when you come back.</p>
+      <button id="first" type="button" class="primary">Start a session</button>
+    </div>
+    <div id="notice" hidden></div>
+  </main>
+  <nav id="keys" aria-label="Terminal keys"></nav>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h2>New session</h2>
+    <label>Name <input id="dlg-name" autocomplete="off" autocapitalize="off" placeholder="optional"></label>
+    <label>Folder <input id="dlg-cwd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="~/Projects/…"></label>
+    <p id="dlg-err" class="err" hidden></p>
+    <div class="row">
+      <button value="cancel" type="submit">Cancel</button>
+      <button id="dlg-ok" value="ok" type="submit" class="primary">Start</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="vendor/xterm.js"></script>
+<script src="vendor/addon-fit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

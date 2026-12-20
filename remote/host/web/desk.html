@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RemoteOS Desktop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#101418">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <span id="dot" class="dot off" title="Not connected"></span>
+    <a class="btn" href="./">Terminal</a>
+    <button id="mode" type="button" aria-pressed="false" title="Switch between touching the screen directly and using it as a trackpad">Touch</button>
+    <button id="kbd" type="button">Keyboard</button>
+    <button id="size" type="button" title="How much of the Mac desktop fits on this screen">Size auto</button>
+    <button id="zoom" type="button" title="Fit the whole screen, or fill and pan">Fit</button>
+    <span class="grow"></span>
+    <span id="stats"></span>
+  </header>
+  <main id="stage">
+    <canvas id="screen" width="16" height="9"></canvas>
+    <div id="notice" hidden></div>
+    <div id="problem" hidden>
+      <h1 id="problem-title">Cannot show the desktop</h1>
+      <p id="problem-text"></p>
+      <button id="retry" type="button" class="primary">Try again</button>
+    </div>
+    <textarea id="trap" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Keyboard input for the Mac"></textarea>
+  </main>
+  <nav id="keys" aria-label="Mac keys"></nav>
+</div>
+<script src="desk.js"></script>
+</body>
+</html>

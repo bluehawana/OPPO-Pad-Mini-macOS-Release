@@ -1,0 +1,12 @@
+button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #06121f; }
+#stats { color: var(--dim); font: 12px ui-monospace, Menlo, monospace; white-space: nowrap; }
+#stage { background: #000; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#screen { position: absolute; left: 0; top: 0; transform-origin: 0 0; touch-action: none; image-rendering: auto; }
+#problem { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 12px; padding: 24px; text-align: center; background: var(--bg); }
+#problem[hidden] { display: none; }
+#problem h1 { font-size: 20px; margin: 0; }
+#problem p { color: var(--dim); max-width: 40em; margin: 0; }
+/* Off-screen but focusable: it only exists to raise the on-screen keyboard. */
+#trap { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; border: 0; padding: 0; resize: none;
+  font-size: 16px; background: transparent; color: transparent; caret-color: transparent; }
